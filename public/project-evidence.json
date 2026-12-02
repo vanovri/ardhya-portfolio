@@ -712,6 +712,22 @@
         "agent_referee/cli.py",
         "tests/test_cli.py"
       ]
+    },
+    {
+      "name": "volt-kernel",
+      "description": "Zero-dependency safe Rust/WASM industrial power systems engine (Polar NR Load Flow 64.6k solves/s, IEC 60909 Short-Circuit, Log-Log TCC Selectivity, PUIL 2020, IEEE 1584 Arc-Flash, IEEE 519 Harmonics, Custom Topology Editor, 3D switchroom cutaway, and IEC 60617 DXF SLD compiler; 1,000/1,000 invariants & 12/12 Python oracle PASS).",
+      "page": "projects/volt-kernel.html",
+      "sourceCommit": "6cb923b0f7e43cc0e18b30773f7182ab8df1e80e",
+      "sourceFiles": [
+        "Cargo.toml",
+        "crates/volt-core/src/lib.rs",
+        "crates/volt-core/src/loadflow.rs",
+        "crates/volt-core/src/short_circuit.rs",
+        "crates/volt-core/src/tcc.rs",
+        "crates/volt-core/src/dxf_sld.rs",
+        "crates/volt-wasm/src/lib.rs",
+        "scripts/verify_oracle.py"
+      ]
     }
   ]
 }

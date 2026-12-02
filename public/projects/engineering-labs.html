@@ -4,10 +4,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Engineering Labs | Ardhya Novri Ramadhan</title>
-<meta content="Run six Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte." name="description"/>
+<meta content="Run seven Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte." name="description"/>
 <link href="https://ardhyanovri.my.id/projects/engineering-labs" rel="canonical"/>
 <meta content="Engineering Labs | Ardhya Novri Ramadhan" property="og:title"/>
-<meta content="Run six Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte." property="og:description"/>
+<meta content="Run seven Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://ardhyanovri.my.id/projects/engineering-labs" property="og:url"/>
 <meta content="https://ardhyanovri.my.id/og/labs-index.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
@@ -53,10 +53,10 @@
 
 <main id="main"><section class="page-hero"><div class="container labs-intro"><div>
 <a class="link-arrow" href="../projects.html">← All projects</a><h1>Engineering Labs.</h1>
-<p class="lead">Run six Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte.</p><div class="hero-actions"><a class="btn primary" href="#systems">Systems studios</a><a class="btn" href="#signal">Signal and serial</a></div>
-</div><img src="../img/previews/engineering-labs.svg?v=clean1" width="1200" height="750" alt="Six Rust WebAssembly studio modules beside a filtered EMG oscilloscope trace and UART framing pipeline."/></div></section>
+<p class="lead">Run seven Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte.</p><div class="hero-actions"><a class="btn primary" href="#systems">Systems studios</a><a class="btn" href="#signal">Signal and serial</a></div>
+</div><img src="../img/previews/engineering-labs.svg?v=clean1" width="1200" height="750" alt="Rust WebAssembly studio modules beside a filtered EMG oscilloscope trace and UART framing pipeline."/></div></section>
 <section class="section tight labs-workbench-section" id="systems">
-<div class="container"><div class="section-head"><div><h2>Systems studios</h2><p>Choose a Rust engine to run in your browser.</p></div><span class="provenance-summary" id="labs-provenance-summary">0/6 VERIFIED LIVE · 6/6 STANDBY PROBE</span></div><div aria-label="Client WebAssembly Hardware and Isolation Diagnostics" class="silicon-bar" role="region">
+<div class="container"><div class="section-head"><div><h2>Systems studios</h2><p>Choose a Rust engine to run in your browser.</p></div><span class="provenance-summary" id="labs-provenance-summary">0/7 VERIFIED LIVE · 7/7 STANDBY PROBE</span></div><div aria-label="Client WebAssembly Hardware and Isolation Diagnostics" class="silicon-bar" role="region">
 <div class="silicon-cell">
 <span class="silicon-label">WASM SIMD128</span>
 <strong class="silicon-val" id="probe-simd">Probing…</strong>
@@ -80,13 +80,14 @@
 </div>
 <div aria-label="Filter Systems Lab Engines" class="labs-filter-bar" role="group">
 <div class="labs-filters">
-<button aria-pressed="true" class="labs-filter" data-lab-filter="ALL" type="button">All 6 Engines</button>
+<button aria-pressed="true" class="labs-filter" data-lab-filter="ALL" type="button">All 7 Engines</button>
 <button aria-pressed="false" class="labs-filter" data-lab-filter="DATABASE_INTERNALS" type="button">Database Internals</button>
 <button aria-pressed="false" class="labs-filter" data-lab-filter="QUANT_HFT" type="button">Quant &amp; Low-Latency</button>
 <button aria-pressed="false" class="labs-filter" data-lab-filter="KERNEL_SECURITY" type="button">Kernel &amp; Isolation</button>
 <button aria-pressed="false" class="labs-filter" data-lab-filter="ML_SYSTEMS" type="button">ML Systems</button>
 <button aria-pressed="false" class="labs-filter" data-lab-filter="EBPF_OBSERVABILITY" type="button">eBPF Mesh</button>
 <button aria-pressed="false" class="labs-filter" data-lab-filter="DISTRIBUTED_SYSTEMS" type="button">Distributed Consensus</button>
+<button aria-pressed="false" class="labs-filter" data-lab-filter="POWER_SYSTEMS" type="button">Power Systems &amp; CAD</button>
 </div>
 
 </div>
@@ -406,6 +407,60 @@
 <a aria-label="Open DST-KV studio" class="btn primary lab-launch-btn" data-studio-launch="" data-zone-slug="dst-kv" href="../labs/dst-kv">Launch WASM Studio <span aria-hidden="true">→</span></a>
 <div class="lab-ext-links">
 <a class="link-arrow" href="https://github.com/vanovri/dst-kv" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</article>
+<!-- 07 · VoltKernel -->
+<article class="lab-card" data-category="POWER_SYSTEMS" data-lab-card="volt-kernel" data-provenance="STANDBY_PROBE" data-zone-slug="volt-kernel">
+<div class="lab-card-top">
+<div>
+<p class="lab-code">07 · POWER SYSTEMS &amp; CAD · <code>volt-wasm</code></p>
+<h3 class="lab-title">VoltKernel</h3>
+</div>
+<div class="lab-pills">
+<span class="provenance-badge" data-provenance="STANDBY_PROBE" data-provenance-badge="">STANDBY PROBE</span>
+<span class="lab-prefetch-pill wasm-cache-pill" data-prefetch-pill="" data-wasm-pill="">WASM Standby</span>
+</div>
+</div>
+<p class="lab-desc">Zero-dependency safe Rust (<code>#![forbid(unsafe_code)]</code>) industrial power systems engine: Polar Newton-Raphson AC Load Flow, IEC 60909 sequence <code>Z_bus</code> short-circuit, Log-Log TCC selectivity, PUIL 2020 cable sizing, IEEE 1584 Arc-Flash, IEEE 519 harmonic resonance, Custom Topology Editor, orbitable 3D switchroom cutaway, and IEC 60617 DXF shop-drawing compiler.</p>
+<div class="lab-console">
+<div class="console-hero">
+<div>
+<span class="console-kicker" data-hero-label="">Polar NR AC Load Flow</span>
+<div class="console-figure">
+<strong data-hero-value="">Hydrating…</strong>
+<span class="console-unit" data-hero-unit=""></span>
+</div>
+<small class="console-note" data-hero-note="">Hydrating from /labs/telemetry-manifest.json</small>
+</div>
+<div class="console-meta">
+<span data-wasm-size="">WASM: Standby</span>
+<span data-commit-sha="">SHA: pending</span>
+</div>
+</div>
+<dl class="console-subgrid">
+<div>
+<dt data-m0-label="">Polar NR AC Load Flow</dt>
+<dd data-m0-value="">—</dd>
+<small data-m0-note="">Analytical Jacobian + LU</small>
+</div>
+<div>
+<dt data-m1-label="">IEC 60909 &amp; 1k Invariants</dt>
+<dd data-m1-value="">—</dd>
+<small data-m1-note="">0 external crates</small>
+</div>
+<div>
+<dt data-m2-label="">Python Oracle &amp; CAD SLD</dt>
+<dd data-m2-value="">—</dd>
+<small data-m2-note="">CADCraft 0-drift roundtrip</small>
+</div>
+</dl>
+</div>
+<div class="lab-card-foot">
+<a aria-label="Open VoltKernel studio" class="btn primary lab-launch-btn" data-studio-launch="" data-zone-slug="volt-kernel" href="../labs/volt-kernel">Launch WASM Studio <span aria-hidden="true">→</span></a>
+<div class="lab-ext-links">
+<a class="link-arrow" href="volt-kernel.html">Project notes <span aria-hidden="true">→</span></a>
+<a class="link-arrow" href="https://github.com/vanovri/volt-kernel" rel="noopener" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </article>

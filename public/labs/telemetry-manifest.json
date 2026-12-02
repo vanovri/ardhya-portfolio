@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-22T11:49:00.785Z",
-  "liveCount": 6,
+  "generatedAt": "2026-12-02T04:40:00.000Z",
+  "liveCount": 7,
   "probeCount": 0,
   "zones": {
     "vectradb": {
@@ -187,6 +187,37 @@
           "id": "nemesis_mttr",
           "label": "7-Class Nemesis MTTR",
           "value": "200 ms avg / 300 ms max"
+        }
+      ]
+    },
+    "volt-kernel": {
+      "slot": "07",
+      "slug": "volt-kernel",
+      "name": "VoltKernel",
+      "provenance": "VERIFIED_LIVE",
+      "runtimeMode": "REAL_ENGINE_WASM",
+      "commitSha": "6cb923b",
+      "verifiedAt": "2026-12-02T04:36:35.000Z",
+      "wasmAssetPath": "/labs/volt-kernel/assets/volt_wasm-63f795ee.wasm",
+      "glueAssetPath": null,
+      "wasmSizeBytes": 396176,
+      "wasmSizeKb": 386.89,
+      "wasmSha8": "63f795ee",
+      "headlineMetrics": [
+        {
+          "id": "nr_loadflow_rate",
+          "label": "Polar NR AC Load Flow",
+          "value": "64,662 solves/s (15.46 us)"
+        },
+        {
+          "id": "iec60909_invariants",
+          "label": "IEC 60909 & 1k Invariants",
+          "value": "1,000/1,000 PASS (0 deps)"
+        },
+        {
+          "id": "oracle_kcl_kvl",
+          "label": "Python Oracle & CAD SLD",
+          "value": "12/12 PASS (7 mW residual)"
         }
       ]
     }

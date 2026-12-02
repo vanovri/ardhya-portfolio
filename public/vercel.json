@@ -75,6 +75,17 @@
     },
     {
       "source": "/api/og/labs",
+      "has": [
+        {
+          "type": "query",
+          "key": "engine",
+          "value": "volt-kernel"
+        }
+      ],
+      "destination": "/og/labs-volt-kernel.png"
+    },
+    {
+      "source": "/api/og/labs",
       "destination": "/og/labs-index.png"
     },
     {
@@ -124,6 +135,14 @@
     {
       "source": "/labs/dst-kv/",
       "destination": "/labs/dst-kv/index.html"
+    },
+    {
+      "source": "/labs/volt-kernel",
+      "destination": "/labs/volt-kernel/index.html"
+    },
+    {
+      "source": "/labs/volt-kernel/",
+      "destination": "/labs/volt-kernel/index.html"
     }
   ],
   "headers": [

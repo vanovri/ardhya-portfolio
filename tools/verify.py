@@ -50,7 +50,7 @@ lab_page = 'projects/engineering-labs.html'
 assert sum(card.get('href') == lab_page for card in cards) == 1
 lab_nodes = Page((ROOT / lab_page).read_text(encoding='utf-8')).nodes
 assert {'systems', 'signal', 'lab-canvas', 'labs-bento', 'earlier-prototypes'} <= {attrs.get('id') for _, attrs in lab_nodes}
-assert len({attrs['href'] for _, attrs in lab_nodes if 'data-studio-launch' in attrs}) == 6
+assert len({attrs['href'] for _, attrs in lab_nodes if 'data-studio-launch' in attrs}) == 7
 home_nodes = Page((ROOT / 'index.html').read_text(encoding='utf-8')).nodes
 assert {'about', 'contact'} <= {attrs.get('id') for _, attrs in home_nodes}
 for source in html:
@@ -72,7 +72,7 @@ publication = json.loads((ROOT.parent / 'PUBLICATION.json').read_text(encoding='
 assert publication['gallery_cards'] == len(cards)
 assert publication['curated_flagships'] == 9
 assert publication['collection_hubs'] == 11
-assert publication['indexed_projects'] == 65
+assert publication['indexed_projects'] == 66
 assert publication['public_files'] == sum(path.is_file() for path in ROOT.rglob('*'))
 evidence = json.loads((ROOT / 'project-evidence.json').read_text(encoding='utf-8'))
 projects = evidence['projects']
@@ -102,4 +102,4 @@ for project in projects:
         assert (ROOT / project['page']).is_file(), project['page']
     for source in project['sourceFiles']:
         assert not source.startswith(('/', '\\')) and '..' not in source.split('/'), source
-print(f'PASS: {len(html)} HTML pages, four primary links, Home anchors, six studio links, {len(cards)} gallery cards, verified preview hashes and {len(projects)} source records.')
+print(f'PASS: {len(html)} HTML pages, four primary links, Home anchors, seven studio links, {len(cards)} gallery cards, verified preview hashes and {len(projects)} source records.')

@@ -69,7 +69,13 @@ export default [
     "title": "Engineering Labs",
     "url": "/projects/engineering-labs.html",
     "category": "Project",
-    "text": "Engineering Labs Systems Lab interactive lab WASM Rust WebAssembly UART EMG VectraDB KronosLOB AegisBox NovaServe SpectreMesh DST-KV. Run six Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte."
+    "text": "Engineering Labs Systems Lab interactive lab WASM Rust WebAssembly UART EMG VectraDB KronosLOB AegisBox NovaServe SpectreMesh DST-KV VoltKernel. Run seven Rust and WebAssembly studios, filter a synthetic EMG signal, and follow a fragmented UART message byte by byte."
+  },
+  {
+    "title": "VoltKernel — Industrial Power Systems & CAD Engine (WASM Studio)",
+    "url": "/projects/volt-kernel.html",
+    "category": "Project",
+    "text": "VoltKernel zero-dependency safe Rust WASM industrial power systems engine Polar Newton-Raphson AC load flow 64662 solves/s IEC 60909 short-circuit TCC selectivity PUIL 2020 IEEE 1584 arc-flash IEEE 519 harmonics custom topology editor 3D switchroom cutaway IEC 60617 DXF SLD compiler."
   },
   {
     "title": "13 Deep Learning Domains on 4 GB VRAM",
