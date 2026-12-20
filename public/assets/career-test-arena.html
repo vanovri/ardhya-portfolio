@@ -24,7 +24,6 @@
       --accent-emerald-bg: rgba(16, 185, 129, 0.12);
       --accent-danger: #f43f5e;
       --accent-danger-bg: rgba(244, 63, 94, 0.12);
-      --accent-purple: #a855f7;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
     }
@@ -51,7 +50,7 @@
 
     /* Top Header & Pipeline Status */
     .hero-header {
-      background: linear-gradient(135deg, #111827 0%, #0f172a 60%, #1e1b4b 100%);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px 26px;
@@ -173,7 +172,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
       text-align: center;
     }
 
@@ -236,7 +235,7 @@
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      transition: all 0.15s ease;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover {
@@ -283,8 +282,14 @@
     input:focus,
     select:focus,
     textarea:focus {
-      outline: none;
       border-color: var(--accent-fx);
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-fx);
+      outline-offset: 2px;
     }
 
     label {
@@ -361,7 +366,7 @@
       color: var(--text-primary);
       cursor: pointer;
       font-size: 0.92rem;
-      transition: all 0.14s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .option-btn:hover {
@@ -831,7 +836,8 @@
             <button class="btn" style="border-color:var(--accent-danger); color:#fda4af;" id="sample-claim-trap-btn">Test Overclaim Trap</button>
           </div>
         </div>
-        <textarea id="claim-Input-area" rows="3"  placeholder="Paste or type your interview pitch here..."></textarea>
+        <label for="claim-Input-area">Interview pitch draft</label>
+        <textarea id="claim-Input-area" rows="3" placeholder="Paste or type your interview pitch here..."></textarea>
         <div id="claim-check-output" style="margin-top:12px;"></div>
       </div>
 
