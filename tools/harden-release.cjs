@@ -23,17 +23,21 @@ const BALANCED_UI_FILES = [
 ];
 
 function runBla(args) {
-  const isWin = process.platform === 'win32';
-  const cmd = isWin ? 'cmd.exe' : 'npx';
-  const fullArgs = isWin
-    ? ['/d', '/c', 'npx', '--yes', 'bla-agents@latest', ...args]
-    : ['--yes', 'bla-agents@latest', ...args];
-  return spawnSync(cmd, fullArgs, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const cli = path.join(root, 'node_modules', 'bla-agents', 'dist', 'cli.js');
+  return spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 
 console.log('Staging Portfolio public/ to dist-hardened/ ...');
 fs.rmSync(dist, { recursive: true, force: true });
-fs.cpSync(pubDir, dist, { recursive: true });
+fs.cpSync(pubDir, dist, {
+  recursive: true,
+  filter(source) {
+    const name = path.basename(source);
+    if (name.startsWith('.') && source !== path.join(pubDir, '.well-known')) return false;
+    if (name === 'node_modules' || /\.(?:pem|key|p12|pfx)$/i.test(name)) return false;
+    return !fs.lstatSync(source).isSymbolicLink();
+  },
+});
 
 // Pass 1: maximum intensity for all 6 WASM modules, WASM glue/workers, and core JS/MJS
 const maxExclude = [

@@ -4,3 +4,5 @@ __pycache__/
 .vercel
 dist-hardened/
 .bla-hardened/
+node_modules/
+.unslop-anything/

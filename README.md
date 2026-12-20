@@ -11,7 +11,7 @@ python tools/verify.py
 python -m http.server 8080 --directory public
 ```
 
-Open `http://localhost:8080`. There is no build step or runtime package dependency.
+Open `http://localhost:8080`. The site runs without runtime package dependencies. For a release, run `npm ci --ignore-scripts`, then `node tools/harden-release.cjs`.
 
 ## Publication boundary
 
