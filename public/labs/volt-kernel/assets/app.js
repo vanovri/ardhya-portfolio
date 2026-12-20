@@ -73,7 +73,7 @@ const state = {
   tx_tap_pu: 1.0,
   selectedBusId: "BUS_MCC_CHILLER",
   selectedBreakerId: "BRK_MCC1",
-  breakerSettings: {},
+  breakerSettings: Object.create(null),
   openBreakers: new Set(),
   motor_load_id: "LD_CHILLER",
   motor_start_method: "STAR_DELTA",
@@ -145,11 +145,15 @@ function buildRequest() {
 
 function solveAndRender() {
   if (!wasm.ready) return;
-  const { report, solveMs } = wasm.runStudy(buildRequest(), state.customNetwork);
-  if (report.error) {
-    document.getElementById("wasmStatus").textContent = `ERR: ${report.error}`;
+  const result = wasm.runStudy(buildRequest(), state.customNetwork);
+  if (result.report.error) {
+    document.getElementById("wasmStatus").textContent = "Study could not be solved. Check the network settings.";
     return;
   }
+  renderStudy(result);
+}
+
+function renderStudy({ report, solveMs }) {
   state.lastReport = report;
   state.lastSolveMs = solveMs;
 
@@ -520,6 +524,13 @@ function renderTopologyEditor(r) {
   });
 }
 
+// Topology labels also come from local JSON imports and editable bus names.
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[ch]);
+}
+
 function renderTables(r) {
   const busTbody = document.getElementById("tblBuses");
   const scMap = Object.fromEntries(r.short_circuit.map((s) => [s.bus_id, s]));
@@ -535,8 +546,8 @@ function renderTables(r) {
         ? `<span class="badge badge-ok">OK</span>`
         : `<span class="badge badge-fault">LOW V</span>`;
       const ppeCls = af.ppe_category >= 3 ? "badge-fault" : af.ppe_category >= 1 ? "badge-warn" : "badge-ok";
-      return `<tr class="${selCls}" data-bus="${b.bus_id}" style="cursor:pointer">
-        <td><strong>${b.bus_name}</strong></td>
+      return `<tr class="${selCls}" data-bus="${escapeHtml(b.bus_id)}" style="cursor:pointer">
+        <td><strong>${escapeHtml(b.bus_name)}</strong></td>
         <td class="num">${b.nominal_kv.toFixed(2)} kV</td>
         <td class="num">${b.v_pu.toFixed(4)}</td>
         <td class="num">-${b.v_drop_pct.toFixed(2)}%</td>
@@ -563,13 +574,13 @@ function renderTables(r) {
       const cls =
         s.status === "PASS_TOTAL" ? "badge-ok" : s.status === "WARN_PARTIAL" ? "badge-warn" : "badge-fault";
       return `<tr>
-        <td><strong>${s.downstream_name}</strong></td>
-        <td>${s.upstream_name}</td>
+        <td><strong>${escapeHtml(s.downstream_name)}</strong></td>
+        <td>${escapeHtml(s.upstream_name)}</td>
         <td class="num">${s.ik3_max_ka.toFixed(2)} kA</td>
         <td class="num">${s.downstream_clear_ms.toFixed(0)} ms</td>
         <td class="num">${s.upstream_pickup_ms.toFixed(0)} ms</td>
         <td class="num">${s.grading_margin_ms >= 0 ? "+" : ""}${s.grading_margin_ms.toFixed(0)} ms</td>
-        <td><span class="badge ${cls}">${s.status}</span></td>
+        <td><span class="badge ${cls}">${escapeHtml(s.status)}</span></td>
       </tr>`;
     })
     .join("");
@@ -578,8 +589,8 @@ function renderTables(r) {
     .map((br) => {
       const cls = br.cable_compliant ? "badge-ok" : "badge-fault";
       return `<tr>
-        <td><strong>${br.name}</strong></td>
-        <td class="mono">${br.kind}</td>
+        <td><strong>${escapeHtml(br.name)}</strong></td>
+        <td class="mono">${escapeHtml(br.kind)}</td>
         <td class="num">${br.p_from_kw.toFixed(1)} kW</td>
         <td class="num">${br.current_a.toFixed(1)} A</td>
         <td class="num">${br.rated_a.toFixed(0)} A</td>
@@ -595,8 +606,8 @@ function renderTables(r) {
     .map((m) => {
       const cls = m.compliant ? "badge-ok" : "badge-fault";
       return `<tr>
-        <td><strong>${m.motor_name}</strong></td>
-        <td class="mono">${m.start_method}</td>
+        <td><strong>${escapeHtml(m.motor_name)}</strong></td>
+        <td class="mono">${escapeHtml(m.start_method)}</td>
         <td class="num">${m.locked_rotor_current_a.toFixed(0)} A</td>
         <td class="num">${m.v_start_terminal_pu.toFixed(3)} pu</td>
         <td class="num">-${m.v_dip_terminal_pct.toFixed(2)}%</td>
@@ -638,17 +649,41 @@ function renderTables(r) {
     .map(
       (c) => `<div class="check-item">
         <span class="badge ${c.passed ? "badge-ok" : "badge-fault"}">${c.passed ? "PASS" : "FAIL"}</span>
-        <div><strong class="mono">${c.code}</strong> — ${c.detail}</div>
+        <div><strong class="mono">${escapeHtml(c.code)}</strong> — ${escapeHtml(c.detail)}</div>
       </div>`
     )
     .join("");
+}
+
+export function readTopology(json) {
+  const net = json?.network ?? json;
+  const collections = ["buses", "utilities", "generators", "transformers", "cables", "loads", "capacitors", "breakers"];
+  if (!net || !collections.every((key) => Array.isArray(net[key]) && net[key].length <= 128)) {
+    throw new Error("Invalid topology collections");
+  }
+  const buses = new Set(net.buses.map((bus) => bus?.id));
+  for (const key of collections) {
+    const ids = new Set();
+    for (const row of net[key]) {
+      if (typeof row?.id !== "string" || !row.id || ids.has(row.id)) throw new Error("Invalid component ID");
+      ids.add(row.id);
+      for (const field of ["bus_id", "from_bus", "to_bus", "downstream_bus_id"]) {
+        if (row[field] && !buses.has(row[field])) throw new Error("Unknown bus");
+      }
+    }
+  }
+  if (!net.buses.length || !["length_mm", "width_mm", "height_mm"].every((key) => {
+    const value = net.switchroom?.[key];
+    return Number.isFinite(value) && value > 0 && value <= 1000000;
+  })) throw new Error("Invalid switchroom");
+  return net;
 }
 
 function wireControls() {
   document.getElementById("presetSelect").addEventListener("change", (e) => {
     state.preset_id = e.target.value;
     state.customNetwork = null;
-    state.breakerSettings = {};
+    state.breakerSettings = Object.create(null);
     state.openBreakers.clear();
     state.faultActive = false;
     state.selectedBusId = "BUS_MCC_CHILLER";
@@ -739,7 +774,7 @@ function wireControls() {
 
   document.getElementById("btnResetNet").addEventListener("click", () => {
     state.customNetwork = null;
-    state.breakerSettings = {};
+    state.breakerSettings = Object.create(null);
     state.openBreakers.clear();
     solveAndRender();
   });
@@ -758,13 +793,29 @@ function wireControls() {
     const f = e.target.files?.[0];
     if (!f) return;
     try {
-      const obj = JSON.parse(await f.text());
-      state.customNetwork = obj.network || obj;
-      solveAndRender();
-    } catch (err) {
-      document.getElementById("wasmStatus").textContent = `Import ERR: ${err.message}`;
+      if (!f.name.toLowerCase().endsWith(".json") || f.size > 1024 * 1024) {
+        document.getElementById("wasmStatus").textContent = "Choose a .json file up to 1 MiB.";
+        return;
+      }
+      if (!wasm.ready) throw new Error("Kernel not ready");
+      const network = readTopology(JSON.parse(await f.text()));
+      const result = wasm.runStudy(buildRequest(), network);
+      if (result.report.error) throw new Error("Invalid network");
+
+      const previous = state.customNetwork;
+      try {
+        state.customNetwork = result.report.network;
+        renderStudy(result);
+      } catch (error) {
+        state.customNetwork = previous;
+        solveAndRender();
+        throw error;
+      }
+    } catch {
+      document.getElementById("wasmStatus").textContent = "Could not import this topology. Check the JSON and network settings.";
+    } finally {
+      e.target.value = "";
     }
-    e.target.value = "";
   });
 
   // Source / Transformer inline editors
@@ -962,9 +1013,8 @@ async function boot() {
     await wasm.init(wasmUrl);
     solveAndRender();
     window.__VOLTKERNEL_READY__ = true;
-  } catch (err) {
-    document.getElementById("wasmStatus").textContent = err.message;
-    console.error(err);
+  } catch {
+    document.getElementById("wasmStatus").textContent = "The simulation could not start. Reload the page to try again.";
   }
 
   let lastTs = performance.now();
@@ -982,4 +1032,4 @@ async function boot() {
   });
 }
 
-boot();
+if (typeof document !== "undefined") boot();

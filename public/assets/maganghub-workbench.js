@@ -222,6 +222,15 @@ try {
       URL.revokeObjectURL(url);
     }
 
+    function markdownCell(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replace(/[\r\n]+/g, ' ')
+        .replace(/[\\|*_!`[\]]/g, '\\$&');
+    }
+
     document.getElementById('exportMdBtn').addEventListener('click', () => {
       const lines = [
         "# LOGBOOK AKTIVITAS MAGANGHUB KEMNAKER",
@@ -231,14 +240,18 @@ try {
         "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
       ];
       logbookEntries.forEach((e) => {
-        lines.push(`| H-${e.hari_ke} | ${e.tanggal} | ${e.jalur_kompetensi} | ${e.uraian_kegiatan} | ${e.kompetensi_teknis.join('; ')} | ${e.output_bukti_kerja} | ${e.kendala_solusi} | ${e.verifikasi_mentor} |`);
+        const fields = [
+          `H-${e.hari_ke}`, e.tanggal, e.jalur_kompetensi, e.uraian_kegiatan,
+          e.kompetensi_teknis.join('; '), e.output_bukti_kerja, e.kendala_solusi, e.verifikasi_mentor
+        ];
+        lines.push('| ' + fields.map(markdownCell).join(' | ') + ' |');
       });
       downloadBlob('MAGANGHUB_LOGBOOK_MINGGUAN.md', lines.join('\n'), 'text/markdown;charset=utf-8');
     });
 
     function escapeCsvCell(value) {
       const s = String(value ?? '');
-      const neutralized = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+      const neutralized = /^\s*[=+\-@\t\r＝＋＠－]/u.test(s) ? "'" + s : s;
       return `"${neutralized.replace(/"/g, '""')}"`;
     }
 
