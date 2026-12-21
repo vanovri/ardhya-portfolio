@@ -23,6 +23,15 @@ test('rejects unbounded, malformed and disconnected input', () => {
   ]) assert.throws(() => readTopology(bad));
 });
 
+test('rejects empty and null bus references', () => {
+  for (const bad of [
+    { ...network, loads: [{ id: 'L', bus_id: '' }] },
+    { ...network, loads: [{ id: 'L', bus_id: null }] },
+    { ...network, cables: [{ id: 'C', from_bus: 'A', to_bus: '' }] },
+    { ...network, breakers: [{ id: 'B', bus_id: 'A', downstream_bus_id: '' }] },
+  ]) assert.throws(() => readTopology(bad), { message: /Unknown bus/ });
+});
+
 test('keeps engineering labels literal in HTML text and attributes', () => {
   assert.equal(escapeHtml('AC <west> & "B"'), 'AC &lt;west&gt; &amp; &quot;B&quot;');
 });

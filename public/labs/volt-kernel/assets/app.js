@@ -668,7 +668,7 @@ export function readTopology(json) {
       if (typeof row?.id !== "string" || !row.id || ids.has(row.id)) throw new Error("Invalid component ID");
       ids.add(row.id);
       for (const field of ["bus_id", "from_bus", "to_bus", "downstream_bus_id"]) {
-        if (row[field] && !buses.has(row[field])) throw new Error("Unknown bus");
+        if (Object.hasOwn(row, field) && !buses.has(row[field])) throw new Error("Unknown bus");
       }
     }
   }
