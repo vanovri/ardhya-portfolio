@@ -66,6 +66,8 @@ for slug in ('benchmind', 'self-rag', 'hermes-cloud-gateway'):
     assert not any(slug in card.get('href', '') for card in cards)
 assert not list(ROOT.rglob('*.pdf'))
 assert not (ROOT / '.vercel').exists()
+package = json.loads((ROOT.parent / 'package.json').read_text(encoding='utf-8'))
+assert package.get('type') != 'module', 'package.json must not set "type": "module" (misclassifies classic browser scripts during hardening)'
 index = (ROOT / 'js/search-index.js').read_text(encoding='utf-8').strip().removeprefix('export default ').rstrip(';')
 assert isinstance(json.loads(index), list)
 publication = json.loads((ROOT.parent / 'PUBLICATION.json').read_text(encoding='utf-8'))

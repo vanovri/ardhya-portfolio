@@ -1,7 +1,6 @@
 {
   "name": "ardhya-portfolio",
   "private": true,
-  "type": "module",
   "devDependencies": {
     "bla-agents": "3.7.0"
   }
