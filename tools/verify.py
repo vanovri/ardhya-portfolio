@@ -41,6 +41,16 @@ for source in ROOT.rglob('*.css'):
     for _, url in re.findall(r'url\(([\'"]?)([^)\'"\s]+)\1\)', source.read_text(encoding='utf-8')):
         check_reference(url, source)
 
+# audit.css loads last on most pages: its accessibility settings must come after the rules that they switch off.
+audit_css = (ROOT / 'css/audit.css').read_text(encoding='utf-8')
+hidden_rules = {
+    'prefers-reduced-motion:reduce': 'transform:scale(',
+    'prefers-reduced-transparency:reduce': 'backdrop-filter:saturate(',
+    'prefers-contrast:more': 'border-bottom:1px solid rgba(',
+}
+for setting, rule in hidden_rules.items():
+    assert audit_css.rfind(rule) < audit_css.rfind(f'@media ({setting})'), f'audit.css must end with the {setting} rules'
+
 gallery_text = (ROOT / 'projects.html').read_text(encoding='utf-8')
 cards = [attrs for tag, attrs in Page(gallery_text).nodes if tag in ('a', 'article') and 'card' in attrs.get('class', '').split()]
 assert len(cards) == len({card.get('href') or card.get('id') for card in cards}) == 20

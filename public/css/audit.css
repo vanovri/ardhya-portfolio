@@ -13,7 +13,7 @@
 /* 1. Accent & Neutral Hierarchy */
 a{color:inherit}
 .text-button,.link-arrow,.explore-grid>a>span:last-child{color:var(--accent)}
-.explore-number,[data-search-results] a small,.block::before,.search-help,.hero-portrait figcaption,.about-photo figcaption,.foot p.foot-note,.project-shortcuts small,.label,.crumbs,dt,.tag{color:#6E6E73}
+.explore-number,[data-search-results] a small,.block::before,.search-help,.hero-portrait figcaption,.about-photo figcaption,.foot p.foot-note,.project-shortcuts small,.label,.crumbs,dt,.tag{color:var(--ink-2)}
 .t-card ul li::marker{color:#86868B}
 .eyebrow{color:var(--accent);font-weight:600}
 
@@ -57,7 +57,7 @@ body{
   font-size:var(--t-headline,1.0625rem);
   line-height:var(--lh-body,1.47059);
   letter-spacing:var(--ls-body,-.022em);
-  color:#6E6E73;
+  color:var(--ink-2);
 }
 .prose,.d-section p:not(.label){
   font-size:var(--t-body,1.0625rem);
@@ -70,7 +70,7 @@ body{
   font-size:var(--t-subhead,.9375rem);
   line-height:var(--lh-subhead,1.46667);
   letter-spacing:var(--ls-subhead,-.016em);
-  color:#6E6E73;
+  color:var(--ink-2);
 }
 .intro-facts dd,.facts dd,.spec-row dd,.note,.nav-links a,.filter{
   font-size:var(--t-footnote,.8125rem);
@@ -134,11 +134,11 @@ body{
 }
 .d-section figure{margin:1.25rem 0 0}
 .d-section figure>a{display:block;border:1px solid var(--rule-hairline);background:#F5F5F7}
-.d-section figcaption{margin-top:.55rem;font-size:var(--t-caption1);line-height:var(--lh-caption);letter-spacing:var(--ls-caption1);color:#6E6E73}
+.d-section figcaption{margin-top:.55rem;font-size:var(--t-caption1);line-height:var(--lh-caption);letter-spacing:var(--ls-caption1);color:var(--ink-2)}
 .hero-portrait img,.about-photo{border-radius:var(--r-lg);corner-shape:squircle}
 .block,.serial-demo,.kv div,.search-dialog,dialog.lightbox{border-radius:var(--r-md);corner-shape:squircle}
 .kv b{font:600 clamp(1.35rem,2.2vw,1.75rem)/1.1 var(--f-display);letter-spacing:var(--ls-title2);font-variant-numeric:tabular-nums;color:#1D1D1F}
-.kv span{font-family:var(--f-body);font-size:var(--t-caption1);line-height:var(--lh-caption);letter-spacing:var(--ls-caption1);color:#6E6E73;margin-top:6px}
+.kv span{font-family:var(--f-body);font-size:var(--t-caption1);line-height:var(--lh-caption);letter-spacing:var(--ls-caption1);color:var(--ink-2);margin-top:6px}
 
 /* 6. Apple HIG Translucent Materials (backdrop-filter) & Tactile Feedback */
 :focus-visible{outline:2px solid #0071E3;outline-offset:2px}
@@ -203,7 +203,7 @@ body{
 .webgl-title span{
   font-size:var(--t-caption1,.75rem);
   letter-spacing:var(--ls-caption1,0em);
-  color:#6E6E73;
+  color:var(--ink-2);
 }
 .webgl-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .webgl-btn{
@@ -360,13 +360,13 @@ body{
 .suite-card.interactive-card .suite-card-media{position:relative}
 .suite-card.interactive-card .webgl-canvas{position:absolute;inset:0;width:100%;height:100%}
 .suite-card-body{padding:1.15rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.suite-card-body>.label{font-size:.72rem;color:#6e6e73}
+.suite-card-body>.label{font-size:.72rem;color:var(--ink-2)}
 .suite-card-body h3{font-size:1.15rem;line-height:1.25;margin:0}
 .suite-card-body h3 a{text-decoration:none}
 .suite-card-body h3 a:hover{color:var(--accent)}
-.suite-card-body p{font-size:.875rem;line-height:1.55;color:#6e6e73;margin:0}
+.suite-card-body p{font-size:.875rem;line-height:1.55;color:var(--ink-2);margin:0}
 .suite-card-actions{margin-top:auto;padding-top:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid var(--rule-hairline);font-size:.84rem}
-.suite-link-sub{color:#6e6e73;text-decoration:none;font-weight:500}
+.suite-link-sub{color:var(--ink-2);text-decoration:none;font-weight:500}
 .suite-link-sub:hover{color:#1d1d1f}
 @media(max-width:767px){.suite-grid{grid-template-columns:minmax(0,1fr);gap:1.25rem}}
 
@@ -381,4 +381,18 @@ p.prose{display:block!important;margin:0 0 1.15rem;max-width:70ch;line-height:1.
 .d-section code,.lead code{font-family:var(--f-mono,ui-monospace,monospace);font-size:.85em;padding:.1em .38em;border-radius:6px;background:#f2f4f7;color:#1d1d1f;border:1px solid rgba(0,0,0,.06)}
 figure.container{margin:1.75rem auto!important}
 figure.container>img{max-width:960px;margin:0 auto;border:1px solid rgba(0,0,0,.07);background:#ffffff}
-figure.container>figcaption{max-width:960px;margin:.65rem auto 0;font-size:.84rem;line-height:1.5;color:#6e6e73}
+figure.container>figcaption{max-width:960px;margin:.65rem auto 0;font-size:.84rem;line-height:1.5;color:var(--ink-2)}
+
+/* System accessibility settings. Keep this block last: this file loads after white.css, so its rules above hide the same settings there. */
+@media (prefers-reduced-transparency:reduce){
+  .site-header,.site-header.scrolled,.toolbar{background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .site-header,.site-header.scrolled{background:#FFFFFF;border-color:#8B8B91}
+  .btn:hover{border-color:#85858B}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.icon-btn:active,.filter:active,.view-switch button:active,.webgl-btn:active{transform:none}
+  .card:hover .card-media img,.project-grid .card:hover .card-media img,.feature-row:hover .feature-image img{transform:none}
+  .brand:hover .brand-mark,.brand:active .brand-mark{transform:none}
+}
