@@ -1,6 +1,6 @@
 # Ardhya Novri Ramadhan portfolio
 
-Static source for [ardhyanovri.my.id](https://ardhyanovri.my.id). Home includes the profile and contact details. The gallery contains 61 entries, including Engineering Labs and an inline interactive 3D experiment. It tags 50 entries as open source. The evidence index tracks 52 repositories. Historical assignments and proposals are labelled separately from software demonstrations.
+Static source for [ardhyanovri.my.id](https://ardhyanovri.my.id). Home includes the profile and contact details. The project catalog indexes 66 projects across 20 gallery cards, including Engineering Labs and an inline interactive 3D experiment. It tags 19 gallery cards as open source and tracks 57 project repositories. Historical assignments and proposals are labelled separately from software demonstrations.
 
 The project pages describe contributions, evidence and limits. Development used AI coding assistance. Passing a project's included tests does not establish production suitability, scientific accuracy or physical hardware validation.
 
