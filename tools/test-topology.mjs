@@ -14,13 +14,19 @@ test('accepts both exported topology formats', () => {
 });
 
 test('rejects unbounded, malformed and disconnected input', () => {
-  for (const bad of [
-    null, {}, { ...network, buses: [] }, { ...network, buses: [null] },
-    { ...network, buses: [{ id: 'A' }, { id: 'A' }] },
-    { ...network, loads: [{ id: 'L', bus_id: 'missing' }] },
-    { ...network, buses: Array(129).fill({ id: 'A' }) },
-    { ...network, switchroom: { ...network.switchroom, length_mm: Infinity } },
-  ]) assert.throws(() => readTopology(bad));
+  for (const [bad, pattern] of [
+    [null, /Invalid topology collections/],
+    [{}, /Invalid topology collections/],
+    [{ ...network, buses: Array.from({ length: 129 }, (_, i) => ({ id: `B${i}` })) }, /Invalid topology collections/],
+    [{ ...network, buses: [null] }, /Invalid component ID/],
+    [{ ...network, buses: [{ id: 'A' }, { id: 'A' }] }, /Invalid component ID/],
+    [{ ...network, loads: [{ id: 'L', bus_id: 'missing' }] }, /Unknown bus/],
+    [{ ...network, buses: [] }, /Invalid switchroom/],
+    [{ ...network, switchroom: { ...network.switchroom, length_mm: Infinity } }, /Invalid switchroom/],
+    [{ ...network, switchroom: { ...network.switchroom, length_mm: '6000' } }, /Invalid switchroom/],
+    [{ ...network, switchroom: { ...network.switchroom, length_mm: 0 } }, /Invalid switchroom/],
+    [{ ...network, switchroom: { ...network.switchroom, length_mm: 1000001 } }, /Invalid switchroom/],
+  ]) assert.throws(() => readTopology(bad), { message: pattern });
 });
 
 test('rejects empty and null bus references', () => {
@@ -33,5 +39,8 @@ test('rejects empty and null bus references', () => {
 });
 
 test('keeps engineering labels literal in HTML text and attributes', () => {
-  assert.equal(escapeHtml('AC <west> & "B"'), 'AC &lt;west&gt; &amp; &quot;B&quot;');
+  assert.equal(
+    escapeHtml('AC <west> & "B" \'C\''),
+    'AC &lt;west&gt; &amp; &quot;B&quot; &#39;C&#39;'
+  );
 });
